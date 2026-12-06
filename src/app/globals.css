@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #07090e;
+  --bg-elevated: #0d1119;
+  --bg-card: rgba(15, 20, 30, 0.72);
+  --bg-card-hover: rgba(20, 27, 40, 0.9);
+  --fg: #f4f6fb;
+  --fg-muted: #94a3b8;
+  --fg-subtle: #64748b;
+  --border: rgba(148, 163, 184, 0.16);
+  --border-strong: rgba(45, 212, 191, 0.38);
+  --accent: #2dd4bf;
+  --accent-secondary: #38bdf8;
+  --accent-soft: rgba(45, 212, 191, 0.12);
+  --grid-line: rgba(148, 163, 184, 0.06);
+}
+
+html.light {
+  --bg: #f8fafc;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.88);
+  --bg-card-hover: #ffffff;
+  --fg: #0f172a;
+  --fg-muted: #475569;
+  --fg-subtle: #64748b;
+  --border: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(13, 148, 136, 0.38);
+  --accent: #0d9488;
+  --accent-secondary: #0284c7;
+  --accent-soft: rgba(13, 148, 136, 0.1);
+  --grid-line: rgba(15, 23, 42, 0.045);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+::selection {
+  background-color: rgba(45, 212, 191, 0.25);
+  color: inherit;
+}
